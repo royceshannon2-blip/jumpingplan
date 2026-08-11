@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="JumpPlan" />
+  <meta name="description" content="Vertical Jump Training Program Tracker" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>JumpPlan</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <h1>JumpPlan</h1>
+      <button class="top-bar-btn" id="settings-btn" aria-label="Settings">&#9881;</button>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content"></main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="today">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z" />
+        </svg>
+        <span>Today</span>
+      </button>
+      <button class="nav-item" data-view="program">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+        </svg>
+        <span>Program</span>
+      </button>
+      <button class="nav-item" data-view="exercises">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+        <span>Exercises</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Week Picker Modal -->
+  <div id="week-picker-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Select Week</h2>
+        <button class="modal-close" onclick="document.getElementById('week-picker-modal').classList.remove('show')">&times;</button>
+      </div>
+      <div id="week-picker-content"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="modal-close" onclick="document.getElementById('settings-modal').classList.remove('show')">&times;</button>
+      </div>
+      <div class="settings-group">
+        <label for="start-date-input">Program Start Date</label>
+        <input type="date" id="start-date-input" />
+        <button class="save-btn" onclick="saveStartDate()">Save</button>
+      </div>
+      <div class="settings-group">
+        <label>Progress</label>
+        <button class="reset-btn" onclick="resetProgress()">Reset All Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data -->
+  <script src="./data/exercises.js"></script>
+  <script src="./data/program.js"></script>
+
+  <!-- App -->
+  <script src="./js/app.js"></script>
+
+  <!-- Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => {
+          console.log('SW registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
